@@ -28,7 +28,7 @@ where $\Phi$ is the standard normal distribution function. \emph{Conditionally o
 \label{eq:uncond}
 \pi_k=\P[Y_k\le d_k]=\E\big[p_k(\Theta)\big],
 \end{equation}
-and for $j\neq k$ the joint default probability is $\E[p_j(\Theta)p_k(\Theta)]$, so default correlation arises only through the common dependence of $p_j$ and $p_k$ on $\Theta$. The function $p_k$ is decreasing in $a_k'\theta$ whenever $a_k\ge 0$, which is the case for every counterparty in the data: a fall of the two indices raises all default probabilities at once.
+and for $j\neq k$ the joint default probability is $\E[p_j(\Theta)p_k(\Theta)]$, so default correlation arises only through the common dependence of $p_j$ and $p_k$ on $\Theta$. Since $a_k\ge0$ for every counterparty in the data, $p_k$ is decreasing in both components of $\theta$: a fall of the two indices raises all default probabilities at once.
 
 \subsection{PORTFOLIO LOSS}
 \label{subsec:loss}
@@ -66,9 +66,9 @@ Two implications of (\ref{eq:sk}) are used repeatedly below. First, for $j\ne k$
 \label{eq:assetcorr}
 \Corr(Y_j,Y_k)=\sqrt{\lambda_j\lambda_k}\;\frac{a_j'\Sigma a_k}{s_js_k}=\sqrt{\lambda_j\lambda_k}\;\Corr(a_j'\Theta,a_k'\Theta),
 \end{equation}
-so $\sqrt{\lambda_k}$ plays the role of the loading on the systematic factor in a one-factor model. Second, the default event is unchanged if $Y_k$ and $d_k$ are both shifted and rescaled. Writing $V_k=a_k'(\Theta-\mu)/s_k$, which has mean zero and unit variance,
+so $\sqrt{\lambda_k}$ plays the role of the loading on the systematic factor in a one-factor model, exactly so when $\Corr(a_j'\Theta,a_k'\Theta)=1$. Second, the default event is unchanged if $Y_k$ and $d_k$ are both shifted and rescaled. Writing $V_k=a_k'(\Theta-\mu)/s_k$, which has mean zero and unit variance,
 \begin{equation}
 \label{eq:standardised}
 Y_k\le d_k\iff \sqrt{\lambda_k}\,V_k+\sqrt{1-\lambda_k}\,\epsilon_k\le d_k^{*},\quad d_k^{*}=\frac{d_k-\sqrt{\lambda_k}\,a_k'\mu}{s_k}.
 \end{equation}
-Once $d_k$ is calibrated to a given $\pi_k$, the loss distribution depends on the law of $\Theta$ only through the joint law of the standardised combinations $(V_1,\dots,V_{100})$. The level of the mean and of the volatility of the indices is irrelevant; what matters is the \emph{shape} of the factor distribution (skewness, kurtosis, dependence) and the ratio $\sigma_1/\sigma_2$. This invariance has a practical consequence for the horizon. The portfolio file reports $\pi_k$ as one-year default probabilities, and we impose them at $T=1$ week through the condition $\P[Y_k\le d_k]=\pi_k$. This is a deliberate choice. Because of (\ref{eq:standardised}), after this calibration the horizon enters the results only through the non-normality of weekly returns: rescaling $\pi_k$ to one week would change the level of risk but not the comparison between factor models, which is our object. Using the $\pi_k$ as given also keeps the comparison with the one-year IRB formula in Section~\ref{sec:irb} like for like.
+Once $d_k$ is calibrated to a given $\pi_k$, the loss distribution depends on the law of $\Theta$ only through the joint law of the standardised combinations $(V_1,\dots,V_{100})$. The level of the mean and of the volatility of the indices is irrelevant; what matters is the \emph{shape} of the factor distribution (skewness, kurtosis, dependence) and the ratio $\sigma_1/\sigma_2$. This invariance has a practical consequence for the horizon. The portfolio file reports $\pi_k$ as one-year default probabilities, and we impose them at $T=1$ week through the condition $\P[Y_k\le d_k]=\pi_k$. Because of (\ref{eq:standardised}), the horizon of the factor returns then enters the results only through the shape of their distribution. The level of $\pi_k$ still matters: one-week default probabilities would move every threshold deeper into the tail, where model differences tend to be larger \citep[Table~8.4]{McNeil05}. Using the $\pi_k$ as given keeps the comparison with the one-year IRB formula in Section~\ref{sec:irb} like for like.
