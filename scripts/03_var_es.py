@@ -112,6 +112,8 @@ def main():
                 "dES_10k_q": num["M3"]["ES_10k_quantile_thr"] - num["M2"]["ES_10k_quantile_thr"],
                 "dVaR_10k_rel": num["M3"]["VaR_10k"] / num["M2"]["VaR_10k"] - 1,
                 "dVaR_10k_q_rel": num["M3"]["VaR_10k_quantile_thr"] / num["M2"]["VaR_10k_quantile_thr"] - 1,
+                "dES_10k_rel": num["M3"]["ES_10k"] / num["M2"]["ES_10k"] - 1,
+                "dES_10k_q_rel": num["M3"]["ES_10k_quantile_thr"] / num["M2"]["ES_10k_quantile_thr"] - 1,
                 "dVaR_ref": num["M3"]["VaR_ref"] - num["M2"]["VaR_ref"], "dES_ref": num["M3"]["ES_ref"] - num["M2"]["ES_ref"],
                 "se_dVaR_ref": r["sd_dVaR_crn"] / np.sqrt(n_blocks), "se_dES_ref": r["sd_dES_crn"] / np.sqrt(n_blocks),
                 "t_dVaR_ref": (num["M3"]["VaR_ref"] - num["M2"]["VaR_ref"]) / (r["sd_dVaR_crn"] / np.sqrt(n_blocks)),
