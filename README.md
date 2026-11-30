@@ -89,3 +89,7 @@ JSON files in `results/tables/`; the same script copies tables and figures to `r
 that still has to be written is marked `[TO DO: ...]`: search the PDF for `[` before submitting.
 
 `report/main_preview.pdf` is a compiled copy of the current state.
+
+## Use of AI tools
+A large language model (LLM) was used as a support tool for the code and for an editorial review of
+the report. All results were checked by the authors; see Appendix E of the report.
