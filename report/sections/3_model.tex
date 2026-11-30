@@ -10,7 +10,7 @@ Counterparty $k=1,\dots,100$ has exposure $E_k$, recovery rate $R_k$ and default
 \label{eq:Yk}
 Y_k = \sqrt{\lambda_k}\, a_k'\Theta + \sqrt{1-\lambda_k}\, s_k\, \epsilon_k ,
 \end{equation}
-where $\Theta=(\Theta_1,\Theta_2)'$ are the weekly log-returns of SPI and SPX, $a_k\in\mathbb{R}^2$ and $\lambda_k\in(0,1)$ are given, $s_k$ is the standard deviation of $Y_k$, and $\epsilon_1,\dots,\epsilon_{100}$ are i.i.d.\ $N(0,1)$ and independent of $\Theta$. Default occurs when the asset return falls below a threshold, $I_k=\ind_{\{Y_k\le d_k\}}$, as in Merton's model (Appendix~A). We write $\mu=\E[\Theta]$ and $\Sigma=\Cov(\Theta)$.
+where $\Theta=(\Theta_1,\Theta_2)'$ are the weekly log-returns of SPI and SPX, $a_k\in\mathbb{R}^2$ and $\lambda_k\in(0,1)$ are given, $s_k$ is the standard deviation of $Y_k$, and $\epsilon_1,\dots,\epsilon_{100}$ are i.i.d.\ $N(0,1)$ and independent of $\Theta$. Default occurs when the asset return falls below a threshold, $I_k=\ind_{\{Y_k\le d_k\}}$, as in Merton's model (\hyperref[app:A]{Appendix~A}). We write $\mu=\E[\Theta]$ and $\Sigma=\Cov(\Theta)$.
 
 \subsection{CONDITIONAL DEFAULT PROBABILITY}
 \label{subsec:condpd}

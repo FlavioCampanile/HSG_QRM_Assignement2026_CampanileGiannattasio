@@ -77,6 +77,16 @@
   {\includegraphics[width=\textwidth]{#1}}%
   {\todo{figure \texttt{\detokenize{#1}} is written by the scripts}}}
 
+% --- Hyperlinks: every \ref, \eqref, \cite and figure/table/equation number is clickable ---------
+% Loaded last, as hyperref requires.  Links are coloured (dark blue) instead of boxed, so they are
+% visible on screen and still print cleanly in black-and-white.
+\usepackage{xcolor}
+\definecolor{qrmlink}{RGB}{0,51,153}
+\usepackage[hyperfootnotes=false]{hyperref}
+\hypersetup{colorlinks=true,linkcolor=qrmlink,citecolor=qrmlink,urlcolor=qrmlink,
+  bookmarksnumbered=true,pdftitle={Quantitative Risk Management -- Assignment},
+  pdfauthor={Campanile, Giannattasio}}
+
 \begin{document}
 
 \jname{Quantitative Risk Management Course}
