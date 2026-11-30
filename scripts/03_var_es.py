@@ -10,7 +10,7 @@ Three layers:
 """
 import numpy as np
 import pandas as pd
-from qrm import config as C, pipeline as P
+from qrm import config as C, pipeline as P, factor_models as fm
 from qrm.risk_measures import var_es
 from qrm.plotting import plt, COL, LAB, FIGW, save
 
@@ -35,6 +35,25 @@ def reference_run(models, port, s, d):
                 Yb = Y[m][b * C.N_SIM:(b + 1) * C.N_SIM]
                 lit[m][i // C.N_SIM + b] = var_es(port.loss(Yb <= port.thresholds_quantile(Yb)), a)
     return L, Linf, nd, lit
+
+
+def robustness_rank_copula(models, port, s, wk, blk, num, n_blocks):
+    """Reference run of M3 with (rho, nu) estimated on ranks instead of jointly with Gaussian margins."""
+    a = C.ALPHA
+    rk = fm.fit_t_copula_ranks(wk.to_numpy())
+    m3r = models["M3"].with_copula(rk["rho"], rk["nu"])
+    s_r = {**s, "M3": port.std_Y(m3r.cov)}
+    d_r = port.thresholds(m3r, s_r["M3"])
+    L = np.empty(C.N_REF)
+    for i, Y, _ in P.reference_chunks({**models, "M3": m3r}, port, s_r, n=C.N_REF, chunk=CHUNK):
+        L[i:i + CHUNK] = port.loss(Y["M3"] <= d_r)
+    V, E = var_es(L, a)
+    b = np.array([var_es(x, a) for x in L.reshape(-1, C.N_SIM)])
+    dv, de = b[:, 0] - blk["M2"][:, 0], b[:, 1] - blk["M2"][:, 1]
+    return {"rho": rk["rho"], "nu": rk["nu"], "tail_dep": rk["tail_dep"], "EL_ref": L.mean(),
+            "VaR_ref": V, "ES_ref": E, "VaR_vs_M2": V / num["M2"]["VaR_ref"] - 1,
+            "ES_vs_M2": E / num["M2"]["ES_ref"] - 1,
+            "se_dVaR_ref": dv.std(ddof=1) / np.sqrt(n_blocks), "se_dES_ref": de.std(ddof=1) / np.sqrt(n_blocks)}
 
 
 def main():
@@ -99,6 +118,11 @@ def main():
                 "t_dES_ref": (num["M3"]["ES_ref"] - num["M2"]["ES_ref"]) / (r["sd_dES_crn"] / np.sqrt(n_blocks)),
                 "sd_reduction_crn": 1 - r["sd_dVaR_crn"] / r["sd_dVaR_indep"]})
     num["M3_minus_M2"] = dif
+
+    # ---- robustness: M3 with the t-copula estimated on ranks (Section 5.4) ------------------------
+    # Same Gaussian margins as M3, copula (rho, nu) from the rank-based pseudo-likelihood; same
+    # primitive random numbers as the reference run, so the comparison with M2 is paired block by block.
+    num["M3rank"] = robustness_rank_copula(models, port, s, wk, blk, num, n_blocks)
 
     # conditional expected loss E[L | Theta = theta_t] in each observed week (M1): which weeks make the tail?
     cel = port.conditional_pd(wk.to_numpy(), d["M1"], s["M1"]) @ port.w

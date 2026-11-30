@@ -5,7 +5,7 @@
 \label{sec:factormodels}
 
 \subsection{M1: EMPIRICAL DISTRIBUTION}
-Under M1, $\Theta$ takes each observed pair $\theta_t=(\theta_{t1},\theta_{t2})'$, $t=1,\dots,n$, with probability $1/n$. Nothing is estimated. Pairs are kept together, so the empirical dependence between the two indices is preserved. The moments of this distribution are the sample mean and the sample covariance with divisor $n$.
+Under M1, $\Theta$ takes each observed pair $\theta_t=(\theta_{t1},\theta_{t2})'$, $t=1,\dots,n$, with probability $1/n$. No parameter is estimated. Pairs are kept together, so the empirical dependence between the two indices is preserved. The moments of this distribution are the sample mean and the sample covariance with divisor $n$.
 
 \subsection{M2: BIVARIATE GAUSSIAN DISTRIBUTION}
 For an i.i.d.\ sample from the bivariate Gaussian distribution with mean $\mu$ and covariance matrix $\Sigma$, the log-likelihood is
@@ -55,13 +55,13 @@ whereas $\lambda_L=0$ for the Gaussian copula with $\rho<1$. The Pearson correla
 
 \subsection{ESTIMATES}
 \begin{table}[tb]
-\caption{Maximum-likelihood estimates of M2 and M3 (standard errors in parentheses).}
+\caption{Maximum-likelihood estimates of M2 and M3 (model-based standard errors in parentheses).}
 \label{tab:mle}
 \centering
 \qrmtable{tab_mle}
 \end{table}
 
-Table~\ref{tab:mle} reports the estimates. The marginal parameters of the two models almost coincide. The $t$-copula has $\hat\nu=\val{q4.M3.params.5|f1}$ degrees of freedom with a standard error of \val{q4.M3.se.5|f1}, and implies a tail-dependence coefficient of \val{q4.M3.tail_dep|f3}. The likelihood-ratio statistic for the Gaussian copula against the $t$-copula is $2(\ell_{M3}-\ell_{M2})=\val{q4.LR|f1}$. Because the null hypothesis $\nu=\infty$ lies on the boundary of the parameter space, the statistic is asymptotically distributed as an equal mixture of a point mass at zero and a $\chi^2_1$ \citep{SelfLiang87}; the $p$-value is below $10^{-9}$ and the Gaussian copula is rejected. The first-step estimates, $\hat\rho=\val{q4.M3.ifm.4|f3}$ and $\hat\nu=\val{q4.M3.ifm.5|f1}$, are very close to the joint ones.
+Table~\ref{tab:mle} reports the estimates. The marginal parameters of the two models almost coincide. The $t$-copula has $\hat\nu=\val{q4.M3.params.5|f1}$ degrees of freedom with a standard error of \val{q4.M3.se.5|f1}, and implies a tail-dependence coefficient of \val{q4.M3.tail_dep|f3}. The likelihood-ratio statistic for the Gaussian copula against the $t$-copula is $2(\ell_{M3}-\ell_{M2})=\val{q4.LR|f1}$. Because the null hypothesis $\nu=\infty$ lies on the boundary of the parameter space, the statistic is asymptotically distributed as an equal mixture of a point mass at zero and a $\chi^2_1$ \citep{SelfLiang87}; the $p$-value is below $10^{-9}$ and the Gaussian copula is rejected. The first-step estimates, $\hat\rho=\val{q4.M3.ifm.4|f3}$ and $\hat\nu=\val{q4.M3.ifm.5|f1}$, are very close to the joint ones. Estimated on ranks, which removes the Gaussian margins \citep[Sect.~5.5.3]{McNeil05}, the $t$-copula has $\hat\nu=\val{q4.rank.nu|f1}$, $\hat\rho=\val{q4.rank.rho|f3}$ and $\lambda_L=\val{q4.rank.tail_dep|f2}$: Gaussian margins push part of the tail dependence into a larger $\nu$.
 
 Rejecting M2 against M3 does not make M3 adequate. M3 keeps Gaussian margins, and Table~\ref{tab:desc} and Figure~\ref{fig:qq} show that the margins are where the data depart most from normality. Figure~\ref{fig:scatter} makes the point visually: samples from M2 and M3 look alike and neither reproduces the crash weeks in the lower-left corner of the data.
 

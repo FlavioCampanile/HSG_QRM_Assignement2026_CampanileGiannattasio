@@ -95,6 +95,31 @@ def m3_loglik(params, x):
     return float(np.sum(log_margins + t_copula_logdensity(z1, z2, nu, rho)))
 
 
+def fit_t_copula_ranks(theta):
+    """Pseudo-maximum likelihood of the t-copula on ranks (McNeil et al., 2005, Sect. 5.5.3).
+
+    The margins enter only through the ranks u_ti = rank(theta_ti)/(n+1), so the estimate does not
+    depend on the Gaussian margins of M3.  Also fits the Gaussian copula on the same pseudo-sample
+    and returns the likelihood-ratio statistic (boundary case: p = 0.5 P[chi2_1 > LR])."""
+    x = np.asarray(theta, dtype=float)
+    z = special.ndtri(stats.rankdata(x, axis=0) / (len(x) + 1))
+    nll = lambda p: -np.sum(t_copula_logdensity(z[:, 0], z[:, 1], np.exp(p[1]), p[0]))
+    bnds = [(-0.995, 0.995), (np.log(2.05), np.log(C.NU_MAX))]
+    r0 = float(np.corrcoef(z.T)[0, 1])
+    best = min((optimize.minimize(nll, [r0, np.log(n0)], method="L-BFGS-B", bounds=bnds)
+                for n0 in (3.0, 6.0, 15.0, 50.0)), key=lambda r: r.fun)
+
+    def gauss_nll(r):                              # Gaussian copula log-density on the same z
+        q = (z[:, 0] ** 2 - 2 * r * z[:, 0] * z[:, 1] + z[:, 1] ** 2) / (1 - r ** 2)
+        return -np.sum(-0.5 * np.log(1 - r ** 2) - 0.5 * (q - z[:, 0] ** 2 - z[:, 1] ** 2))
+    g = optimize.minimize_scalar(gauss_nll, bounds=(-0.995, 0.995), method="bounded")
+    rho, nu = float(best.x[0]), float(np.exp(best.x[1]))
+    lr = 2 * (g.fun - best.fun)
+    return {"rho": rho, "nu": nu, "rho_gauss": float(g.x), "LR": float(lr),
+            "LR_pvalue": float(0.5 * stats.chi2.sf(lr, 1)),
+            "tail_dep": float(2 * stats.t.cdf(-np.sqrt((nu + 1) * (1 - rho) / (1 + rho)), nu + 1))}
+
+
 class M3TCopula:
     name = "M3"
 
@@ -140,6 +165,16 @@ class M3TCopula:
         self._moments()
         self.se = self._std_errors(x) if hessian else None
         return self
+
+    def with_copula(self, rho, nu):
+        """Copy of the fitted model with the copula parameters (rho, nu) replaced and the margins
+        kept; used for the robustness run with the copula estimated on ranks."""
+        new = M3TCopula()
+        new.__dict__.update(self.__dict__)
+        new.rho, new.nu = float(rho), float(nu)
+        new.params = np.r_[self.mean, self.sigma, new.rho, new.nu]
+        new._moments()
+        return new
 
     # -- simulation (assignment Sections 6.3.1 and 6.3.3) ---------------------------------
     def _transform(self, z, w):

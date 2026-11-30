@@ -2,7 +2,7 @@
 import numpy as np
 import pandas as pd
 from scipy import stats
-from qrm import config as C, pipeline as P
+from qrm import config as C, pipeline as P, factor_models as fm
 from qrm.plotting import plt, COL, LAB, FIGW, save
 
 
@@ -62,6 +62,8 @@ def main():
                "pearson": m3.pearson, "tail_dep": m3.tail_dep},
         # LR test of nu = infinity: boundary case, p-value = 0.5 * P[chi2_1 > LR]
         "LR": lr, "LR_pvalue": 0.5 * stats.chi2.sf(lr, 1),
+        # t-copula estimated on ranks (pseudo-ML): free of the Gaussian-margin assumption of M3
+        "rank": fm.fit_t_copula_ranks(th),
         "kendall_tau": float(stats.kendalltau(th[:, 0], th[:, 1])[0]),
         "worst_weeks": wk.nsmallest(5, "SPX").mul(100).round(2).reset_index().astype(str).values.tolist()})
 
