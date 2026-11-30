@@ -18,3 +18,14 @@ data/raw/*.zip
 
 # previous content of the repository, kept locally until it is deleted by hand
 _archive_old/
+
+# LaTeX build artefacts (main.pdf is kept in the repository)
+report/*.aux
+report/*.log
+report/*.out
+report/*.toc
+report/*.synctex.gz
+report/*.bbl
+report/*.blg
+report/*.fls
+report/*.fdb_latexmk
